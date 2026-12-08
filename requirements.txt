@@ -1,0 +1,43 @@
+# === Фреймворки и сервер ===
+Django>=5.1
+fastapi==0.123.5
+uvicorn==0.34.0
+pydantic[email]
+
+# === База данных (PostgreSQL) и ORM ===
+SQLAlchemy==2.0.44
+sqlmodel
+alembic==1.15.0
+psycopg2-binary==2.9.12
+
+# === Аутентификация и безопасность ===
+python-jose[cryptography]
+argon2-cffi
+passlib==1.7.4
+python-multipart==0.0.20
+django-cors-headers==4.9.0
+
+# === Утилиты и связь (Django -> FastAPI) ===
+httpx==0.28.1
+requests==2.33.1
+python-dotenv==1.0.1
+
+# === Отчеты и Поиск ===
+openpyxl
+python-docx
+thefuzz
+
+# === Генерация демо-данных ===
+Faker==32.1.0
+
+# === Тестирование (для папки tests/ и pytest.ini) ===
+pytest
+pytest-django
+pytest-cov
+selenium
+webdriver-manager
+
+# === Инструменты разработки (Linter, Formatter) ===
+black==24.4.2
+flake8==7.1.0
+mypy==1.10.0

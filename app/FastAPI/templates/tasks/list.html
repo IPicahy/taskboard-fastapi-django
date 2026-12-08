@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}Портфель проектов{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Канбан-доска задач</h2>
+    <a href="{% url 'task_create' %}" class="btn btn-success">+ Создать задачу</a>
+</div>
+
+<form method="get" class="row g-2 mb-4 align-items-center bg-white p-3 rounded shadow-sm">
+    <div class="col-auto">{{ filter_form.status_filter }}</div>
+    <div class="col-auto">{{ filter_form.priority }}</div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Применить фильтр</button>
+        <a href="{% url 'task_list' %}" class="btn btn-outline-secondary">Сбросить</a>
+    </div>
+</form>
+
+<div class="row flex-nowrap overflow-auto pb-3">
+    {% for status_col in "новая,в процессе,на проверке,завершена,просрочена"|split:"," %}
+    <div class="col-md-3 min-width-300">
+        <h5 class="text-center text-uppercase text-secondary">{{ status_col }}</h5>
+        <div class="kanban-col">
+            {% for task in tasks %}
+                {% if task.status == status_col %}
+                <div class="task-card border-top border-4 {% if task.priority == 'критическая' %}border-danger{% elif task.priority == 'высокая' %}border-warning{% else %}border-info{% endif %}">
+                    <h6 class="mb-2">{{ task.title }}</h6>
+                    <p class="small text-muted mb-3">{{ task.description|truncatechars:60 }}</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="badge bg-secondary">{{ task.priority }}</span>
+                        <div>
+                            <a href="{% url 'task_update' task.id_task %}" class="btn btn-sm btn-outline-primary" title="Редактировать">✎</a>
+                            <a href="{% url 'task_delete' task.id_task %}" class="btn btn-sm btn-outline-danger" title="Удалить" onclick="return confirm('Удалить задачу?')">✖</a>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            {% empty %}
+                {% if forloop.parentloop.first %}
+                    <p class="text-muted text-center mt-3">Задач не найдено</p>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
